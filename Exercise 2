@@ -1,0 +1,72 @@
+#Implementing pop method for a Singly linked list with tail
+class ListNode():
+    def __init__(self, data=None, next=None):
+        self.data = data
+        self.next = next
+    
+    def __repr__(self):
+        return f'<ListNode: {self.data}>'
+
+
+class SinglyLinkedList():
+    def __init__(self):
+        self._head = self._tail = None
+        self._size = 0
+
+    def __repr__(self):
+        current_node = self._head
+        values = ''
+        while current_node:
+            values += f', {current_node.data}'
+            current_node = current_node.next
+        plural = '' if self._size == 1 else 's'
+        return f'<SinglyLinkedList ({self._size} element{plural}): [{values.lstrip(", ")}]>'
+
+    def __len__(self):
+        return self._size
+
+    def append(self, value):
+        """
+        Append a value to the end of the list
+        """
+        new_node = ListNode(value)
+
+        if not self._tail:
+            # Empty list
+            self._head = new_node
+            self._tail = new_node
+        else:
+            # List not empty
+            self._tail.next = new_node
+            self._tail = new_node
+
+        self._size += 1
+
+    def pop(self):
+        """
+        Remove the last element from the list and return its value
+        """
+        if not self._head:
+            # Case 1: Empty list
+            return None
+
+        if self._head.next is None:
+            # Case 2: Only one node
+            val = self._head.data
+            del self._head
+            self._head = None
+            self._tail = None
+            self._size -= 1
+            return val
+
+        # Case 3: Multiple nodes
+        current_node = self._head
+        while current_node.next is not self._tail:
+            current_node = current_node.next
+
+        val = self._tail.data
+        del self._tail
+        current_node.next = None
+        self._tail = current_node
+        self._size -= 1
+        return val

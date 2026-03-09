@@ -1,0 +1,59 @@
+#Implementing a pop method for a Singly linked list
+class ListNode():
+    def __init__(self, data=None, next=None):
+        self.data = data
+        self.next = next
+    
+    def __repr__(self):
+        return f'<ListNode: {self.data}>'
+
+
+class SinglyLinkedList():
+    def __init__(self):
+        self._head = None
+
+    def __repr__(self):
+        current_node = self._head
+        values = ''
+        while current_node:
+            values += f', {current_node.data}'
+            current_node = current_node.next
+        return f'<SinglyLinkedList: [{values.lstrip(", ")}]>'
+
+    def append(self, value):
+        """
+        Append a value to the end of the list
+        """
+        node = ListNode(value)
+        if not self._head:
+            self._head = node
+        else:
+            current_node = self._head
+            while current_node.next is not None:
+                current_node = current_node.next
+            current_node.next = node
+
+    def pop(self):
+        """
+        Remove the last element and return its data
+        """
+        if not self._head:
+            # Case 1: Empty list
+            return None
+
+        if self._head.next is None:
+            # Case 2: Only one node
+            val = self._head.data
+            del self._head
+            self._head = None
+            return val
+
+        # Case 3: Multiple nodes
+        current_node = self._head
+        while current_node.next.next is not None:
+            current_node = current_node.next
+        
+        val = current_node.next.data
+        del current_node.next
+        current_node.next = None
+        return val
